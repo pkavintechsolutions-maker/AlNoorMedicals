@@ -77,8 +77,8 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; }
 .button:hover { background: var(--primary-hover); }
 .button.secondary { background: var(--icon-surface); border-color: var(--accent); color: var(--ink); }
 .button.secondary:hover { background: var(--surface); color: var(--primary-hover); }
-.button:not(.secondary)[href^="tel:"] { background: var(--cta); color: var(--cta-text); }
-.button:not(.secondary)[href^="tel:"]:hover { border-color: var(--cta-text); }
+.button:not(.secondary):is([href^="tel:"], .reception-link) { background: var(--cta); color: var(--cta-text); }
+.button:not(.secondary):is([href^="tel:"], .reception-link):hover { border-color: var(--cta-text); }
 .actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1.6rem; }
 .eyebrow { color: var(--primary-hover); text-transform: uppercase; letter-spacing: .11em; font-weight: 700; font-size: .875rem; margin-bottom: .85rem; }
 .eyebrow span { display: inline-block; width: 1.7rem; height: 2px; margin-right: .4rem; background: var(--accent); vertical-align: middle; }
