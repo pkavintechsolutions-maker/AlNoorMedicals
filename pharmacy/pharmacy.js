@@ -1,0 +1,2 @@
+initializeNavigation();
+initializeTreatmentCardAnimations();

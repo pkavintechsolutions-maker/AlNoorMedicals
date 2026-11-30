@@ -1,0 +1,5 @@
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.contact-grid ul { list-style: none; padding: 0; }
+.contact-grid li + li { margin-top: .6rem; }
+.contact-grid address { font-style: normal; color: var(--muted); margin: 1rem 0; }
+.contact-exterior { max-width: 56rem; margin-bottom: clamp(2rem, 5vw, 4rem); }

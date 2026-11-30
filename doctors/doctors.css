@@ -1,0 +1,72 @@
+.doctor-banner { padding-block: clamp(2rem, 5vw, 4.25rem); }
+.doctor-banner-inner { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.doctor-directory { max-width: 66rem; padding-top: clamp(1.25rem, 3vw, 2rem); }
+.doctor-photo-note { margin-bottom: .85rem; font-size: .875rem; }
+.doctor-roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.25rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.doctor-profile {
+  --profile-bg: #e9f3ff;
+  --profile-ink: #195b84;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 .45rem 1.2rem #1e293b0a;
+}
+.doctor-profile--maternity { --profile-bg: #f8efe9; --profile-ink: #8a402b; }
+.doctor-profile--dental { --profile-bg: #e8f5f2; --profile-ink: #216064; }
+.doctor-profile-art {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: .85rem .75rem .65rem;
+  background: var(--profile-bg);
+}
+.doctor-profile-art > img {
+  display: block;
+  width: min(100%, 6.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 .25rem .75rem #1e293b18;
+}
+.doctor-photo-label {
+  padding: .28rem .6rem;
+  border-radius: .4rem;
+  color: var(--profile-ink);
+  background: var(--surface);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.doctor-profile-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(.85rem, 2vw, 1rem);
+}
+.doctor-profile-copy h2 { font-size: 1.35rem; letter-spacing: -.025em; overflow-wrap: break-word; }
+.doctor-department-link { display: inline-block; margin: .4rem 0 .8rem; color: var(--profile-ink); font-weight: 650; }
+.doctor-call { margin-top: auto; }
+.doctor-profile:focus-within { border-color: var(--accent); }
+@media (max-width: 920px) {
+  .doctor-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .doctor-roster { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doctor-profile-art > img { transition: transform 220ms ease-out; }
+  .doctor-profile:hover .doctor-profile-art > img,
+  .doctor-profile:focus-within .doctor-profile-art > img { transform: scale(1.035); }
+}

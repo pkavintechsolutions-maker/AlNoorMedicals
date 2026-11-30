@@ -1,0 +1,11 @@
+.about-story p { max-width: 55ch; }
+.about-story .button { margin-top: .7rem; }
+.about-visit-note {
+  margin-top: 1.25rem;
+  padding: .95rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: .55rem;
+  background: var(--icon-surface);
+}
+.about-visit-note a { font-weight: 650; }
+.about-sidebar { display: grid; gap: 1rem; }

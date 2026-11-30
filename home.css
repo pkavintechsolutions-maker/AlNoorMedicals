@@ -1,0 +1,86 @@
+.hero { background: var(--surface-tint); padding: clamp(1.9rem, 4.5vw, 4.5rem) 0; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; gap: clamp(1.8rem, 5vw, 5rem); align-items: center; }
+.hero h1 { font-size: clamp(3rem, 6.15vw, 6.05rem); max-width: 9ch; }
+.hero h1 em { color: var(--primary); font-style: normal; }
+.hero .lead { max-width: 34rem; }
+.hero-visual { position: relative; overflow: hidden; margin: 0; border-radius: 2rem; background: var(--icon-surface); }
+.hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; }
+.hero-visual figcaption { position: absolute; right: 1rem; bottom: 1rem; padding: .25rem .65rem; background: var(--surface); color: var(--ink); border-radius: 1rem; font-size: .75rem; }
+.quick-links { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; margin-top: 1.5rem; }
+.quick-links a { display: flex; gap: 1rem; align-items: center; padding: 1rem; text-decoration: none; }
+.quick-links a:hover { color: var(--primary); }
+.quick-links a + a { border-left: 1px solid var(--border); }
+.quick-links small { display: block; color: var(--muted); font-size: .875rem; }
+.insurance { background: var(--surface-tint); padding: clamp(1.75rem, 4vw, 3rem) 0; }
+.insurance-inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.insurance-copy .button { margin-top: 1.15rem; }
+.insurance-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding: 0; margin: 0; list-style: none; }
+.insurance-logos li {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: clamp(6rem, 13vw, 8rem);
+  padding: clamp(.65rem, 2vw, 1.1rem);
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+.insurance-logos img {
+  display: block;
+  width: min(100%, 13rem);
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.insurance-logos .insurance-logo-wide { grid-column: 1 / -1; height: 5.5rem; }
+.insurance-logo-wide img { width: min(100%, 20.9375rem); }
+.facebook-updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+}
+.facebook-updates-copy { padding: clamp(.5rem, 2vw, 1.5rem); }
+.facebook-updates-copy p { max-width: 37ch; }
+.facebook-updates-copy .button { margin-top: 1rem; }
+.facebook-feed { display: block; width: 100%; max-width: 500px; border: 0; background: var(--surface); }
+.home-visit { padding-block: clamp(1.25rem, 3vw, 2.25rem); }
+.home-visit .visit-panel { padding: clamp(.9rem, 2vw, 1.45rem); }
+.home-visit h2 { font-size: clamp(1.35rem, 2.3vw, 1.85rem); }
+.home-visit h2 + p { margin-top: .3rem; }
+@media (max-width: 780px) {
+  .facebook-updates { grid-template-columns: minmax(0, 1fr); }
+  .facebook-feed { justify-self: center; }
+}
+@media (max-width: 360px) {
+  .facebook-updates { width: calc(100% - 1.5rem); padding-inline: .4rem; }
+  .facebook-updates-copy { padding-inline: .45rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .insurance-logos li { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .insurance-logos li:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 .45rem 1rem #1e293b16; }
+  .insurance-logos.is-visible img { animation: insurance-logo-arrive .42s ease-out both; }
+  .insurance-logos li:nth-child(2) img { animation-delay: .06s; }
+  .insurance-logos li:nth-child(3) img { animation-delay: .12s; }
+  .insurance-logos li:nth-child(4) img { animation-delay: .18s; }
+  .insurance-logos li:nth-child(5) img { animation-delay: .24s; }
+}
+@keyframes insurance-logo-arrive {
+  from { opacity: .55; transform: translateY(.3rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 780px) {
+  .insurance-inner { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero h1 { max-width: 12ch; }
+  .hero-visual img { aspect-ratio: 1.45; }
+}
+@media (max-width: 600px) {
+  .quick-links { grid-template-columns: 1fr; }
+  .quick-links a + a { border-left: 0; border-top: 1px solid var(--border); }
+}

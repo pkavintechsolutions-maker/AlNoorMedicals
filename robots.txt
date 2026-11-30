@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alnoormedicals.com/sitemap.xml
