@@ -16,7 +16,7 @@ PAGES = {
     "about-us", "assets", "contact-us", "doctors", "gallery", "general-dentistry",
     "general-practitioner", "laboratory", "obstetrics-gynecology", "pharmacy", "services",
 }
-ROOT_FILES = {"index.html", "home.css", "home.js", "robots.txt", "sitemap.xml"}
+ROOT_FILES = {"index.html", "index-en.html", "home.css", "home.js", "robots.txt", "sitemap.xml"}
 
 
 def photo_index():
